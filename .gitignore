@@ -1,0 +1,11 @@
+# runtime state — never committed
+data/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+venv/
+.venv/
+__pycache__/
+.DS_Store
+*.log

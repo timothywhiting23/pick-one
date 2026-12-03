@@ -1,0 +1,16 @@
+{
+  "name": "pick-one",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pick One — a head-to-head preference tournament with community rankings.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "verify": "node scripts/verify.mjs",
+    "logos": "node scripts/fetch-logos.mjs"
+  }
+}

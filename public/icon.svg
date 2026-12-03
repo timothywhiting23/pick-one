@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pick One">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b3dff" />
+      <stop offset="1" stop-color="#ff3d7f" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <g transform="rotate(-9 256 256)">
+    <rect x="120" y="112" width="284" height="284" rx="46" fill="#ffc247" />
+  </g>
+  <g transform="rotate(6 256 256)">
+    <rect x="96" y="110" width="296" height="296" rx="52" fill="#ffffff" />
+  </g>
+  <path
+    d="M196 168 L236 168 L236 336 L196 336 Z M 150 210 L 196 184 L 196 220 L 150 246 Z M 150 336 L 240 336 L 240 366 L 150 366 Z"
+    fill="#140b2b"
+  />
+  <rect x="181" y="352" width="150" height="46" rx="23" fill="#ff3d7f" />
+  <text
+    x="256"
+    y="386"
+    text-anchor="middle"
+    font-family="Inter, system-ui, sans-serif"
+    font-size="30"
+    font-weight="800"
+    letter-spacing="1"
+    fill="#ffffff"
+  >VS</text>
+</svg>

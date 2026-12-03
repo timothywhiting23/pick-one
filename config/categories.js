@@ -1,0 +1,257 @@
+/**
+ * Pick One — category seed data.
+ *
+ * This file is the single source of truth for what players can choose between.
+ * Editing rules:
+ *   - To add a category, append an object to CATEGORIES below.
+ *   - To add/remove an item, edit that category's `items` array.
+ *   - `id` is permanent: it keys every historical tournament record. Adding items is
+ *     safe; renaming an `id` orphans that item's history. Renaming `name` is fine.
+ *   - `domain` is used to download a brand favicon into public/logos/<id>.png
+ *     (`npm run logos`). `ncaa` is the NCAA logo slug for a school.
+ *   - Any item without a downloadable logo still renders as a coloured monogram.
+ *
+ * Tournament size is derived from `items.length` — nothing else needs updating.
+ */
+
+export const CATEGORIES = [
+  {
+    id: 'fast-food',
+    name: 'Fast Food',
+    icon: '🍔',
+    blurb: 'Burgers, burritos and drive-thru loyalty.',
+    question: 'Which would you rather eat?',
+    items: [
+      { id: 'mcdonalds', name: "McDonald's", domain: 'mcdonalds.com' },
+      { id: 'burger-king', name: 'Burger King', domain: 'burgerking.com' },
+      { id: 'wendys', name: "Wendy's", domain: 'wendys.com' },
+      { id: 'chick-fil-a', name: 'Chick-fil-A', domain: 'chick-fil-a.com' },
+      { id: 'taco-bell', name: 'Taco Bell', domain: 'tacobell.com' },
+      { id: 'subway', name: 'Subway', domain: 'subway.com' },
+      { id: 'jersey-mikes', name: "Jersey Mike's", domain: 'jerseymikes.com' },
+      { id: 'arbys', name: "Arby's", domain: 'arbys.com' },
+      { id: 'kfc', name: 'KFC', domain: 'kfc.com' },
+      { id: 'popeyes', name: 'Popeyes', domain: 'popeyes.com' },
+      { id: 'raising-canes', name: "Raising Cane's", domain: 'raisingcanes.com' },
+      { id: 'five-guys', name: 'Five Guys', domain: 'fiveguys.com' },
+      { id: 'in-n-out', name: 'In-N-Out Burger', domain: 'in-n-out.com' },
+      { id: 'chipotle', name: 'Chipotle', domain: 'chipotle.com' },
+      { id: 'panda-express', name: 'Panda Express', domain: 'pandaexpress.com' },
+      { id: 'dairy-queen', name: 'Dairy Queen', domain: 'dairyqueen.com' },
+      { id: 'whataburger', name: 'Whataburger', domain: 'whataburger.com' },
+      { id: 'culvers', name: "Culver's", domain: 'culvers.com' },
+      { id: 'shake-shack', name: 'Shake Shack', domain: 'shakeshack.com' },
+      { id: 'sonic', name: 'Sonic Drive-In', domain: 'sonicdrivein.com' },
+      { id: 'jack-in-the-box', name: 'Jack in the Box', domain: 'jackinthebox.com' },
+      { id: 'carls-jr', name: "Carl's Jr.", domain: 'carlsjr.com' },
+      { id: 'hardees', name: "Hardee's", domain: 'hardees.com' },
+      { id: 'del-taco', name: 'Del Taco', domain: 'deltaco.com' },
+      { id: 'qdoba', name: 'QDOBA', domain: 'qdoba.com' },
+      { id: 'jimmy-johns', name: "Jimmy John's", domain: 'jimmyjohns.com' },
+      { id: 'firehouse-subs', name: 'Firehouse Subs', domain: 'firehousesubs.com' },
+      { id: 'little-caesars', name: 'Little Caesars', domain: 'littlecaesars.com' },
+      { id: 'dominos', name: "Domino's", domain: 'dominos.com' },
+      { id: 'pizza-hut', name: 'Pizza Hut', domain: 'pizzahut.com' },
+      { id: 'zaxbys', name: "Zaxby's", domain: 'zaxbys.com' },
+      { id: 'wingstop', name: 'Wingstop', domain: 'wingstop.com' },
+    ],
+  },
+  {
+    id: 'soda',
+    name: 'Soda',
+    icon: '🥤',
+    blurb: 'Thirty-two cans enter, one can leaves.',
+    question: 'Which one are you grabbing?',
+    items: [
+      { id: 'coca-cola', name: 'Coca-Cola', domain: 'coca-cola.com' },
+      { id: 'pepsi', name: 'Pepsi', domain: 'pepsi.com' },
+      { id: 'dr-pepper', name: 'Dr Pepper', domain: 'drpepper.com' },
+      { id: 'sprite', name: 'Sprite', domain: 'sprite.com' },
+      { id: 'mountain-dew', name: 'Mountain Dew', domain: 'mountaindew.com' },
+      { id: 'fanta-orange', name: 'Fanta Orange', domain: 'fanta.com' },
+      { id: 'aw-root-beer', name: 'A&W Root Beer', domain: 'awrestaurants.com' },
+      { id: '7up', name: '7UP', domain: '7up.com' },
+      { id: 'cherry-coke', name: 'Cherry Coke', domain: 'coca-cola.com' },
+      { id: 'vanilla-coke', name: 'Vanilla Coke', domain: 'coca-cola.com' },
+      { id: 'code-red', name: 'Mountain Dew Code Red', domain: 'mountaindew.com' },
+      { id: 'dr-pepper-cherry', name: 'Dr Pepper Cherry', domain: 'drpepper.com' },
+      { id: 'squirt', name: 'Squirt', domain: 'squirtsoda.com' },
+      { id: 'sunkist-orange', name: 'Sunkist Orange', domain: 'sunkist.com' },
+      { id: 'canada-dry-ginger-ale', name: 'Canada Dry Ginger Ale', domain: 'canadadry.com' },
+      { id: 'fresca', name: 'Fresca', domain: 'fresca.com' },
+      { id: 'coke-zero', name: 'Coca-Cola Zero Sugar', domain: 'coca-cola.com' },
+      { id: 'diet-coke', name: 'Diet Coke', domain: 'coca-cola.com' },
+      { id: 'diet-pepsi', name: 'Diet Pepsi', domain: 'pepsi.com' },
+      { id: 'pepsi-zero', name: 'Pepsi Zero Sugar', domain: 'pepsi.com' },
+      { id: 'barqs', name: "Barq's Root Beer", domain: 'barqs.com' },
+      { id: 'mug-root-beer', name: 'Mug Root Beer', domain: 'mugrootbeer.com' },
+      { id: 'pibb-xtra', name: 'Pibb Xtra', domain: 'pibbxtra.com' },
+      { id: 'baja-blast', name: 'Mountain Dew Baja Blast', domain: 'mountaindew.com' },
+      { id: 'livewire', name: 'Mountain Dew LiveWire', domain: 'mountaindew.com' },
+      { id: 'starry', name: 'Starry', domain: 'starrylemonlime.com' },
+      { id: 'fanta-grape', name: 'Fanta Grape', domain: 'fanta.com' },
+      { id: 'fanta-strawberry', name: 'Fanta Strawberry', domain: 'fanta.com' },
+      { id: 'crush-orange', name: 'Crush Orange', domain: 'crushsoda.com' },
+      { id: 'crush-grape', name: 'Crush Grape', domain: 'crushsoda.com' },
+      { id: 'schweppes-ginger-ale', name: 'Schweppes Ginger Ale', domain: 'schweppes.com' },
+      { id: 'rc-cola', name: 'RC Cola', domain: 'rccola.com' },
+    ],
+  },
+  {
+    id: 'streaming',
+    name: 'Streaming',
+    icon: '📺',
+    blurb: 'One subscription left on the planet.',
+    question: 'Which are you watching?',
+    items: [
+      { id: 'netflix', name: 'Netflix', domain: 'netflix.com' },
+      { id: 'disney-plus', name: 'Disney+', domain: 'disneyplus.com' },
+      { id: 'hulu', name: 'Hulu', domain: 'hulu.com' },
+      { id: 'prime-video', name: 'Amazon Prime Video', domain: 'primevideo.com' },
+      { id: 'hbo-max', name: 'HBO Max', domain: 'hbomax.com' },
+      { id: 'apple-tv', name: 'Apple TV', domain: 'apple.com' },
+      { id: 'paramount-plus', name: 'Paramount+', domain: 'paramountplus.com' },
+      { id: 'peacock', name: 'Peacock', domain: 'peacocktv.com' },
+      { id: 'youtube-tv', name: 'YouTube TV', domain: 'tv.youtube.com' },
+      { id: 'sling-tv', name: 'Sling TV', domain: 'sling.com' },
+      { id: 'fubo', name: 'Fubo', domain: 'fubo.tv' },
+      { id: 'espn-plus', name: 'ESPN+', domain: 'espn.com' },
+      { id: 'discovery-plus', name: 'Discovery+', domain: 'discoveryplus.com' },
+      { id: 'crunchyroll', name: 'Crunchyroll', domain: 'crunchyroll.com' },
+      { id: 'tubi', name: 'Tubi', domain: 'tubi.tv' },
+      { id: 'pluto-tv', name: 'Pluto TV', domain: 'pluto.tv' },
+    ],
+  },
+  {
+    id: 'airlines',
+    name: 'Airlines',
+    icon: '✈️',
+    blurb: 'You only ever fly one of them again.',
+    question: 'Which are you flying?',
+    items: [
+      { id: 'delta', name: 'Delta Air Lines', domain: 'delta.com' },
+      { id: 'american', name: 'American Airlines', domain: 'aa.com' },
+      { id: 'united', name: 'United Airlines', domain: 'united.com' },
+      { id: 'southwest', name: 'Southwest Airlines', domain: 'southwest.com' },
+      { id: 'jetblue', name: 'JetBlue', domain: 'jetblue.com' },
+      { id: 'alaska', name: 'Alaska Airlines', domain: 'alaskaair.com' },
+      { id: 'frontier', name: 'Frontier Airlines', domain: 'flyfrontier.com' },
+      { id: 'spirit', name: 'Spirit Airlines', domain: 'spirit.com' },
+      { id: 'allegiant', name: 'Allegiant Air', domain: 'allegiantair.com' },
+      { id: 'sun-country', name: 'Sun Country Airlines', domain: 'suncountry.com' },
+      { id: 'hawaiian', name: 'Hawaiian Airlines', domain: 'hawaiianairlines.com' },
+      { id: 'air-canada', name: 'Air Canada', domain: 'aircanada.com' },
+      { id: 'british-airways', name: 'British Airways', domain: 'britishairways.com' },
+      { id: 'lufthansa', name: 'Lufthansa', domain: 'lufthansa.com' },
+      { id: 'emirates', name: 'Emirates', domain: 'emirates.com' },
+      { id: 'qatar-airways', name: 'Qatar Airways', domain: 'qatarairways.com' },
+    ],
+  },
+  {
+    id: 'universities',
+    name: 'Power Four Schools',
+    icon: '🎓',
+    blurb: 'Every Big Ten, Big 12, SEC and ACC football school.',
+    question: 'Which university do you like more?',
+    note: 'Pick the school you like more — not the better team, not the better academics. Just your favourite.',
+    items: [
+      // Big Ten (18)
+      { id: 'illinois', name: 'Illinois', domain: 'illinois.edu', ncaa: 'illinois', meta: 'Big Ten' },
+      { id: 'indiana', name: 'Indiana', domain: 'indiana.edu', ncaa: 'indiana', meta: 'Big Ten' },
+      { id: 'iowa', name: 'Iowa', domain: 'uiowa.edu', ncaa: 'iowa', meta: 'Big Ten' },
+      { id: 'maryland', name: 'Maryland', domain: 'umd.edu', ncaa: 'maryland', meta: 'Big Ten' },
+      { id: 'michigan', name: 'Michigan', domain: 'umich.edu', ncaa: 'michigan', meta: 'Big Ten' },
+      { id: 'michigan-state', name: 'Michigan State', domain: 'msu.edu', ncaa: 'michigan-state', meta: 'Big Ten' },
+      { id: 'minnesota', name: 'Minnesota', domain: 'umn.edu', ncaa: 'minnesota', meta: 'Big Ten' },
+      { id: 'nebraska', name: 'Nebraska', domain: 'unl.edu', ncaa: 'nebraska', meta: 'Big Ten' },
+      { id: 'northwestern', name: 'Northwestern', domain: 'northwestern.edu', ncaa: 'northwestern', meta: 'Big Ten' },
+      { id: 'ohio-state', name: 'Ohio State', domain: 'osu.edu', ncaa: 'ohio-state', meta: 'Big Ten' },
+      { id: 'oregon', name: 'Oregon', domain: 'uoregon.edu', ncaa: 'oregon', meta: 'Big Ten' },
+      { id: 'penn-state', name: 'Penn State', domain: 'psu.edu', ncaa: 'penn-state', meta: 'Big Ten' },
+      { id: 'purdue', name: 'Purdue', domain: 'purdue.edu', ncaa: 'purdue', meta: 'Big Ten' },
+      { id: 'rutgers', name: 'Rutgers', domain: 'rutgers.edu', ncaa: 'rutgers', meta: 'Big Ten' },
+      { id: 'ucla', name: 'UCLA', domain: 'ucla.edu', ncaa: 'ucla', meta: 'Big Ten' },
+      { id: 'usc', name: 'USC', domain: 'usc.edu', ncaa: 'usc', meta: 'Big Ten' },
+      { id: 'washington', name: 'Washington', domain: 'washington.edu', ncaa: 'washington', meta: 'Big Ten' },
+      { id: 'wisconsin', name: 'Wisconsin', domain: 'wisc.edu', ncaa: 'wisconsin', meta: 'Big Ten' },
+      // Big 12 (16)
+      { id: 'arizona', name: 'Arizona', domain: 'arizona.edu', ncaa: 'arizona', meta: 'Big 12' },
+      { id: 'arizona-state', name: 'Arizona State', domain: 'asu.edu', ncaa: 'arizona-state', meta: 'Big 12' },
+      { id: 'baylor', name: 'Baylor', domain: 'baylor.edu', ncaa: 'baylor', meta: 'Big 12' },
+      { id: 'byu', name: 'BYU', domain: 'byu.edu', ncaa: 'byu', meta: 'Big 12' },
+      { id: 'cincinnati', name: 'Cincinnati', domain: 'uc.edu', ncaa: 'cincinnati', meta: 'Big 12' },
+      { id: 'colorado', name: 'Colorado', domain: 'colorado.edu', ncaa: 'colorado', meta: 'Big 12' },
+      { id: 'houston', name: 'Houston', domain: 'uh.edu', ncaa: 'houston', meta: 'Big 12' },
+      { id: 'iowa-state', name: 'Iowa State', domain: 'iastate.edu', ncaa: 'iowa-st', meta: 'Big 12' },
+      { id: 'kansas', name: 'Kansas', domain: 'ku.edu', ncaa: 'kansas', meta: 'Big 12' },
+      { id: 'kansas-state', name: 'Kansas State', domain: 'k-state.edu', ncaa: 'kansas-state', meta: 'Big 12' },
+      { id: 'oklahoma-state', name: 'Oklahoma State', domain: 'okstate.edu', ncaa: 'oklahoma-state', meta: 'Big 12' },
+      { id: 'tcu', name: 'TCU', domain: 'tcu.edu', ncaa: 'tcu', meta: 'Big 12' },
+      { id: 'texas-tech', name: 'Texas Tech', domain: 'ttu.edu', ncaa: 'texas-tech', meta: 'Big 12' },
+      { id: 'ucf', name: 'UCF', domain: 'ucf.edu', ncaa: 'ucf', meta: 'Big 12' },
+      { id: 'utah', name: 'Utah', domain: 'utah.edu', ncaa: 'utah', meta: 'Big 12' },
+      { id: 'west-virginia', name: 'West Virginia', domain: 'wvu.edu', ncaa: 'west-virginia', meta: 'Big 12' },
+      // SEC (16)
+      { id: 'alabama', name: 'Alabama', domain: 'ua.edu', ncaa: 'alabama', meta: 'SEC' },
+      { id: 'arkansas', name: 'Arkansas', domain: 'uark.edu', ncaa: 'arkansas', meta: 'SEC' },
+      { id: 'auburn', name: 'Auburn', domain: 'auburn.edu', ncaa: 'auburn', meta: 'SEC' },
+      { id: 'florida', name: 'Florida', domain: 'ufl.edu', ncaa: 'florida', meta: 'SEC' },
+      { id: 'georgia', name: 'Georgia', domain: 'uga.edu', ncaa: 'georgia', meta: 'SEC' },
+      { id: 'kentucky', name: 'Kentucky', domain: 'uky.edu', ncaa: 'kentucky', meta: 'SEC' },
+      { id: 'lsu', name: 'LSU', domain: 'lsu.edu', ncaa: 'lsu', meta: 'SEC' },
+      { id: 'mississippi-state', name: 'Mississippi State', domain: 'msstate.edu', ncaa: 'mississippi-st', meta: 'SEC' },
+      { id: 'missouri', name: 'Missouri', domain: 'missouri.edu', ncaa: 'missouri', meta: 'SEC' },
+      { id: 'oklahoma', name: 'Oklahoma', domain: 'ou.edu', ncaa: 'oklahoma', meta: 'SEC' },
+      { id: 'ole-miss', name: 'Ole Miss', domain: 'olemiss.edu', ncaa: 'ole-miss', meta: 'SEC' },
+      { id: 'south-carolina', name: 'South Carolina', domain: 'sc.edu', ncaa: 'south-carolina', meta: 'SEC' },
+      { id: 'tennessee', name: 'Tennessee', domain: 'utk.edu', ncaa: 'tennessee', meta: 'SEC' },
+      { id: 'texas', name: 'Texas', domain: 'utexas.edu', ncaa: 'texas', meta: 'SEC' },
+      { id: 'texas-am', name: 'Texas A&M', domain: 'tamu.edu', ncaa: 'texas-am', meta: 'SEC' },
+      { id: 'vanderbilt', name: 'Vanderbilt', domain: 'vanderbilt.edu', ncaa: 'vanderbilt', meta: 'SEC' },
+      // ACC (17)
+      { id: 'boston-college', name: 'Boston College', domain: 'bc.edu', ncaa: 'boston-college', meta: 'ACC' },
+      { id: 'california', name: 'California', domain: 'berkeley.edu', ncaa: 'california', meta: 'ACC' },
+      { id: 'clemson', name: 'Clemson', domain: 'clemson.edu', ncaa: 'clemson', meta: 'ACC' },
+      { id: 'duke', name: 'Duke', domain: 'duke.edu', ncaa: 'duke', meta: 'ACC' },
+      { id: 'florida-state', name: 'Florida State', domain: 'fsu.edu', ncaa: 'florida-st', meta: 'ACC' },
+      { id: 'georgia-tech', name: 'Georgia Tech', domain: 'gatech.edu', ncaa: 'georgia-tech', meta: 'ACC' },
+      { id: 'louisville', name: 'Louisville', domain: 'louisville.edu', ncaa: 'louisville', meta: 'ACC' },
+      { id: 'miami', name: 'Miami', domain: 'miami.edu', ncaa: 'miami-fl', meta: 'ACC' },
+      { id: 'nc-state', name: 'NC State', domain: 'ncsu.edu', ncaa: 'north-carolina-st', meta: 'ACC' },
+      { id: 'north-carolina', name: 'North Carolina', domain: 'unc.edu', ncaa: 'north-carolina', meta: 'ACC' },
+      { id: 'pittsburgh', name: 'Pittsburgh', domain: 'pitt.edu', ncaa: 'pittsburgh', meta: 'ACC' },
+      { id: 'smu', name: 'SMU', domain: 'smu.edu', ncaa: 'smu', meta: 'ACC' },
+      { id: 'stanford', name: 'Stanford', domain: 'stanford.edu', ncaa: 'stanford', meta: 'ACC' },
+      { id: 'syracuse', name: 'Syracuse', domain: 'syracuse.edu', ncaa: 'syracuse', meta: 'ACC' },
+      { id: 'virginia', name: 'Virginia', domain: 'virginia.edu', ncaa: 'virginia', meta: 'ACC' },
+      { id: 'virginia-tech', name: 'Virginia Tech', domain: 'vt.edu', ncaa: 'virginia-tech', meta: 'ACC' },
+      { id: 'wake-forest', name: 'Wake Forest', domain: 'wf.edu', ncaa: 'wake-forest', meta: 'ACC' },
+    ],
+  },
+];
+
+export const CATEGORY_MAP = new Map(CATEGORIES.map((c) => [c.id, c]));
+
+export function getCategory(id) {
+  return CATEGORY_MAP.get(id) || null;
+}
+
+/** Public (client-safe) view of a category. */
+export function categorySummary(c) {
+  return {
+    id: c.id,
+    name: c.name,
+    icon: c.icon,
+    blurb: c.blurb,
+    question: c.question,
+    note: c.note || null,
+    count: c.items.length,
+    matchups: Math.max(0, c.items.length - 1),
+  };
+}
+
+export function allCategorySummaries() {
+  return CATEGORIES.map(categorySummary);
+}
+
+export default CATEGORIES;
