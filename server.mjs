@@ -6,7 +6,7 @@
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -60,9 +60,30 @@ if (existsSync(manifestPath)) {
   }
 }
 
+/**
+ * Cache-busting stamp for logo URLs: the newest mtime in public/logos, computed once
+ * at boot. A swapped logo therefore changes its URL, which matters because the
+ * service worker serves /logos/* cache-first — without this, a returning visitor
+ * keeps the old icon.
+ */
+function logoStamp() {
+  try {
+    const dir = join(PUBLIC, 'logos');
+    let newest = 0;
+    for (const file of readdirSync(dir)) {
+      const info = statSync(join(dir, file));
+      if (info.mtimeMs > newest) newest = info.mtimeMs;
+    }
+    return Math.floor(newest).toString(36).slice(-7);
+  } catch {
+    return '1';
+  }
+}
+const LOGO_VERSION = logoStamp();
+
 function logoFor(id) {
   const ext = logoExtensions[id];
-  return ext ? `/logos/${id}.${ext}` : null;
+  return ext ? `/logos/${id}.${ext}?v=${LOGO_VERSION}` : null;
 }
 
 function categoryItems(category) {

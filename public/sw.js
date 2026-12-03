@@ -2,7 +2,7 @@
  * Network-first for the app shell (so a deploy is never masked by a stale cache),
  * cache-first for immutable assets, and /api/* is never touched.
  */
-const CACHE = 'pick-one-v1';
+const CACHE = 'pick-one-v2';
 const IMMUTABLE = /\.(png|svg|webp|jpg|jpeg|ico|woff2)$/;
 
 self.addEventListener('install', () => {
