@@ -18,6 +18,10 @@ football-playing Power Four schools (Big Ten 18, Big 12 16, SEC 16, ACC 17).
   PNG favicons for brands) and downloaded at build time, not hot-linked.
 - Server-authoritative gameplay: the bracket is generated and advanced on the server, so the
   client cannot submit a fake champion.
+- Every item has a logo file: 163 items, 163 logos, no monograms in the shipped set. The two hero
+  logos on a matchup load eagerly (a lazily-loaded image is never requested in a backgrounded
+  tab, which is what makes a phone screenshot look like a missing logo); bracket dots and list
+  thumbnails stay lazy.
 
 ## Run it
 
@@ -102,10 +106,20 @@ item by adding `{ id, name, domain }` (brands) or `{ id, name, domain, ncaa, met
 Bracket size follows `items.length` automatically. Then:
 
 ```bash
-node scripts/fetch-logos.mjs   # pulls the new logos into public/logos
-npm run verify                 # proves nothing broke
-bash start.sh                  # restart so the new config is loaded
+node scripts/fetch-logos.mjs        # brand favicons into public/logos
+python3 scripts/prepare-logos.py    # flatten rasters onto a readable plate
+python3 scripts/fetch-brand-logos.py # proper per-brand marks from Wikimedia
+npm run verify                      # proves nothing broke
+bash start.sh                       # restart so the new config is loaded
 ```
+
+**The favicon pass is not enough on its own.** Parent companies serve one shared icon from
+every brand domain — coca-cola.com, sprite.com, fanta.com, fresca.com and barqs.com all return
+the *same* image, so eleven sodas rendered identically — and big brands often only publish a
+16 px icon. `scripts/fetch-brand-logos.py` holds an explicit `item id -> Wikimedia file` map for
+those cases (vector wordmarks, crisp at any size). Add an entry there when a brand's own site has
+nothing usable. Every logo URL carries a `?v=` stamp from the newest file mtime, so swapping an
+asset busts the service worker cache instead of leaving returning visitors on the old icon.
 
 `id` is permanent — it keys every historical record. Renaming `name` is safe; changing `id` orphans
 that item's history. Items without a logo render as a coloured monogram, so a missing asset is never

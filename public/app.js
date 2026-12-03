@@ -73,10 +73,13 @@ function monoHtml(item) {
   return `<span class="mono">${esc(initials(item && item.name))}</span>`;
 }
 
-function logoHtml(item, className = 'logo') {
+function logoHtml(item, className = 'logo', eager = false) {
   if (!item) return `<span class="${className}">${monoHtml({ name: '?' })}</span>`;
   if (item.logo) {
-    return `<span class="${className}"><img src="${esc(item.logo)}" alt="" loading="lazy" decoding="async" data-name="${esc(item.name)}" /></span>`;
+    // Hero logos load eagerly: they are the two images the player is looking at, and a
+    // lazily-loaded image is not requested at all while the tab is backgrounded.
+    const load = eager ? 'eager' : 'lazy';
+    return `<span class="${className}"><img src="${esc(item.logo)}" alt="" loading="${load}" decoding="async" data-name="${esc(item.name)}" /></span>`;
   }
   return `<span class="${className}">${monoHtml(item)}</span>`;
 }
@@ -183,7 +186,7 @@ function choiceHtml(item, seq, key) {
   return `
     <button class="choice" data-action="pick" data-seq="${seq}" data-id="${esc(item.id)}">
       <span class="choice-key" aria-hidden="true">${key}</span>
-      ${logoHtml(item)}
+      ${logoHtml(item, 'logo', true)}
       <span class="choice-name">${esc(item.name)}</span>
       ${item.meta ? `<span class="choice-meta">${esc(item.meta)}</span>` : ''}
     </button>`;
@@ -465,7 +468,7 @@ function renderResults() {
     <div class="champ-hero">
       <div class="confetti" id="confetti" aria-hidden="true"></div>
       <div class="crown">🏆 Champion</div>
-      <div class="champ-logo">${logoHtml(champ, 'logo')}</div>
+      <div class="champ-logo">${logoHtml(champ, 'logo', true)}</div>
       <div class="champ-name">${esc(champ.name)}</div>
       <div class="champ-sub">${esc(t.player)}'s pick in ${esc(t.category.name)} · ${esc(dateLabel)}</div>
     </div>
