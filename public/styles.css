@@ -202,18 +202,25 @@ h3 {
   70% { transform: translateX(-3px); }
 }
 
+/* Flex-wrap rather than a fixed grid: a fifth (or seventh) category would otherwise
+   leave a hole in the last row instead of centring the leftover cards. */
 .cat-grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
-  grid-template-columns: 1fr;
 }
 
+.cat-card {
+  flex: 1 1 100%;
+}
+
+/* From tablet up every card is the same width and the rows are centred, so a
+   five- or seven-category set never leaves a lopsided hole in the last row. */
 @media (min-width: 620px) {
-  .cat-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media (min-width: 960px) {
-  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .cat-card {
+    flex: 0 1 300px;
+  }
 }
 
 .cat-card {
