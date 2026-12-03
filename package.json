@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test test/",
+    "test": "node --test",
     "verify": "node scripts/verify.mjs",
     "logos": "node scripts/fetch-logos.mjs"
   }
