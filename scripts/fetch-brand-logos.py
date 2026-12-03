@@ -55,6 +55,10 @@ SOURCES = {
     "crush-grape": "File:Crush Soda Logo New.png",
     "sunkist-orange": "File:Sunkist logo.svg",
     "schweppes-ginger-ale": "File:Schweppes wordmark.svg",
+    "7up": "File:7Up logo (2024).svg",
+    "aw-root-beer": "File:A&W Root Beer logo.svg",
+    "canada-dry-ginger-ale": "File:New Canada Dry US Logo 2024.png",
+    "rc-cola": "File:RC Cola logo.png",
     # airlines / streaming / fast food that were 16–24 px favicons
     "southwest": "File:Southwest Airlines logo 2014.svg",
     "qatar-airways": "File:Qatar Airways Logo.svg",
