@@ -150,6 +150,7 @@ export const CATEGORIES = [
   {
     id: 'universities',
     name: 'Power Four Schools',
+    short: 'Power Four',
     icon: '🎓',
     blurb: 'Every Big Ten, Big 12, SEC and ACC football school.',
     question: 'Which university do you like more?',
@@ -241,6 +242,8 @@ export function categorySummary(c) {
   return {
     id: c.id,
     name: c.name,
+    // Short label for tight headers (a phone's play bar truncates the long name).
+    short: c.short || c.name,
     icon: c.icon,
     blurb: c.blurb,
     question: c.question,

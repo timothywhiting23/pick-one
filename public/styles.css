@@ -664,9 +664,9 @@ h3 {
 .bracket-fab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 
 .play-hint {
-  margin-top: 18px;
+  margin-top: 16px;
   text-align: center;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   letter-spacing: 0.04em;
 }
@@ -694,6 +694,7 @@ h3 {
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 .sheet {
+  position: relative;
   width: 100%;
   max-width: 1180px;
   max-height: 92dvh;
@@ -712,6 +713,20 @@ h3 {
 }
 
 @keyframes rise { from { transform: translateY(28px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+
+/* Right-edge fade: a half-visible next round otherwise reads as clipped text
+   rather than "there is more this way". */
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 62px;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  border-radius: 0 24px 24px 0;
+  background: linear-gradient(to right, rgba(19, 12, 41, 0), rgba(19, 12, 41, 0.92));
+  pointer-events: none;
+}
 
 .sheet-head {
   display: flex;
@@ -834,14 +849,16 @@ h3 {
 .match-row.lose { opacity: 0.45; }
 .match-row.bye .nm { color: var(--muted); }
 .match-tag {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 900;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 5px;
-  padding: 1px 4px;
+  padding: 1px 5px;
+  margin: 0 6px 0 auto;
+  flex: 0 0 auto;
 }
 
 .bracket-legend {
@@ -861,7 +878,7 @@ h3 {
 .champ-hero {
   position: relative;
   text-align: center;
-  padding: 26px 18px 30px;
+  padding: 20px 16px 22px;
   border-radius: 26px;
   border: 1px solid rgba(255, 194, 71, 0.4);
   background:
@@ -879,12 +896,12 @@ h3 {
 }
 
 .champ-logo {
-  /* Favicons top out around 48–128 px; keeping the plate at 88 px avoids upscaling
+  /* Favicons top out around 48–128 px; keeping the plate at 80 px avoids upscaling
      a small source into mush on the one card everybody looks at. */
-  width: 88px;
-  height: 88px;
-  margin: 16px auto 12px;
-  border-radius: 22px;
+  width: 80px;
+  height: 80px;
+  margin: 12px auto 10px;
+  border-radius: 20px;
   background: #fff;
   display: grid;
   place-items: center;
@@ -896,7 +913,7 @@ h3 {
 .champ-logo .mono { font-size: 34px; }
 
 .champ-name {
-  font-size: clamp(28px, 7.5vw, 42px);
+  font-size: clamp(26px, 7vw, 40px);
   font-weight: 900;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -949,7 +966,7 @@ h3 {
 
 .tab {
   flex: 1;
-  min-height: 42px;
+  min-height: 46px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 800;
@@ -984,7 +1001,8 @@ h3 {
 
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  /* 2×2 on a phone rather than three-plus-one orphaned tile. */
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 10px;
 }
 
@@ -1007,9 +1025,9 @@ h3 {
 }
 
 .stat span {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1019,36 +1037,66 @@ h3 {
   gap: 8px;
 }
 
+/* Two lines on a phone: the round label gets its own line so it can stay legible
+   instead of being squeezed into a 78 px column beside two names. */
 .path-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
+  display: grid;
+  gap: 5px;
+  padding: 11px 12px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .path-item .rd {
-  font-size: 8.5px;
+  font-size: 11px;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-  line-height: 1.15;
-  width: 78px;
-  flex: 0 0 78px;
+  color: #b9b1dd;
+  line-height: 1.2;
+}
+
+/* Names wrap rather than ellipsis: "Southwest … beat British A…" tells the player
+   nothing, and this is the one row where the opponent actually matters. */
+.path-item .duo {
+  /* Always two lines — winner, then "beat <opponent>" — so every row in the list has
+     the same shape instead of some wrapping and others not. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.path-item .win-side,
+.path-item .lose-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .path-item .w {
   font-weight: 800;
 }
 
+.path-item .sep {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9b1dd;
+  flex: 0 0 auto;
+}
+
 .path-item .l {
-  color: var(--muted);
+  color: #c2bade;
   text-decoration: line-through;
-  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-decoration-color: rgba(255, 255, 255, 0.3);
 }
 
 .mini-dot {
@@ -1088,6 +1136,26 @@ h3 {
 .comm-list {
   display: grid;
   gap: 6px;
+}
+
+.comm-rank {
+  text-align: right;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.comm-rank strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--amber);
 }
 
 .comm-row {
@@ -1157,7 +1225,11 @@ h3 {
   font-weight: 800;
   color: var(--ink);
   letter-spacing: 0.04em;
-  padding: 6px 0;
+  padding: 10px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .empty {
@@ -1166,6 +1238,17 @@ h3 {
   font-size: 14px;
   padding: 22px 10px;
   line-height: 1.5;
+}
+
+.share-note {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.share-note b {
+  color: var(--ink);
 }
 
 .result-actions {
@@ -1250,6 +1333,80 @@ h3 {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Short phones (iPhone SE, small Androids): compact the matchup so both choices and
+   the hint stay above the fixed bracket button instead of scrolling underneath it. */
+@media (max-height: 720px) {
+  .app {
+    padding-top: calc(12px + var(--safe-top));
+  }
+
+  .question {
+    margin: 12px auto 10px;
+    font-size: clamp(18px, 4.6vw, 22px);
+  }
+
+  .question-note {
+    margin: -4px auto 10px;
+    font-size: 12px;
+  }
+
+  .choice {
+    min-height: 126px;
+    padding: 14px 12px;
+    gap: 8px;
+  }
+
+  .choice .logo {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    border-radius: 14px;
+  }
+
+  .choice-name {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+
+  .choice-key {
+    top: 8px;
+    left: 10px;
+  }
+
+  .vs {
+    padding: 2px 0;
+    font-size: 12px;
+  }
+
+  .play-hint {
+    margin-top: 10px;
+  }
+
+  .bracket-fab {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    bottom: calc(12px + var(--safe-bottom));
+  }
+}
+
+/* Very short phones (320×568): shed one more step so the hint line clears the fixed
+   bracket button instead of being covered by it. */
+@media (max-height: 620px) {
+  .choice {
+    min-height: 112px;
+  }
+
+  .question {
+    margin: 8px auto 8px;
+  }
+
+  /* A clamped sentence ("…Just your…") reads as broken; the question above already
+     carries the framing, so drop the note entirely on very short screens. */
+  .question-note {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

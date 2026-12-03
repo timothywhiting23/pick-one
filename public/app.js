@@ -200,7 +200,7 @@ function renderPlay() {
     <div class="play">
       <div class="play-top">
         <button class="icon-btn" data-action="quit" aria-label="Quit this bracket">✕</button>
-        <div class="play-cat"><span aria-hidden="true">${esc(g.category.icon || '🎯')}</span>${esc(g.category.name)}</div>
+        <div class="play-cat"><span aria-hidden="true">${esc(g.category.icon || '🎯')}</span>${esc(g.category.short || g.category.name)}</div>
         <div class="play-count">Matchup <b>${g.played + 1}</b> of ${g.totalMatchups}</div>
       </div>
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${g.totalMatchups}"
@@ -338,10 +338,8 @@ function allMatchups(tournament) {
           ${list
             .map(
               (m) => `<div class="path-item">
-                <span class="rd">#${m.seq}</span>
-                <span class="w">${esc(m.winner.name)}</span>
-                <span class="rd">beat</span>
-                <span class="l">${esc(m.loser.name)}</span>
+                <span class="rd">${esc(m.roundLabel)} · matchup ${m.seq}</span>
+                <span class="duo"><span class="win-side"><b class="w">${esc(m.winner.name)}</b></span><span class="lose-side"><span class="sep">beat</span><span class="l">${esc(m.loser.name)}</span></span></span>
               </div>`,
             )
             .join('')}
@@ -372,9 +370,9 @@ function communityMarkup(community, championId, tournamentId, categoryId) {
     <div class="comm-head">
       <div>
         <div class="big">${community.tournaments}</div>
-        <div class="sub">completed ${community.tournaments === 1 ? 'bracket' : 'brackets'} · ${community.matchups} matchups</div>
+        <div class="sub">${community.tournaments === 1 ? 'bracket' : 'brackets'} · ${community.matchups} matchups</div>
       </div>
-      ${mine ? `<div class="sub" style="text-align:right">Your champion<br /><b style="color:var(--amber);font-size:15px">#${mine.rank} of ${community.items.length}</b></div>` : ''}
+      ${mine ? `<div class="comm-rank">Your champion<strong>#${mine.rank} of ${community.items.length}</strong></div>` : ''}
     </div>
 
     ${
@@ -435,10 +433,7 @@ function renderResults() {
           .map(
             (m) => `<div class="path-item">
               <span class="rd">${esc(m.roundLabel)}</span>
-              ${miniLogo(m.winner)}
-              <span class="w">${esc(m.winner.name)}</span>
-              <span class="rd">beat</span>
-              <span class="l">${esc(m.loser.name)}</span>
+              <span class="duo"><span class="win-side">${miniLogo(m.winner)}<b class="w">${esc(m.winner.name)}</b></span><span class="lose-side"><span class="sep">beat</span><span class="l">${esc(m.loser.name)}</span></span></span>
             </div>`,
           )
           .join('')}
@@ -477,6 +472,11 @@ function renderResults() {
 
     ${tabs}
     <div id="tab-body">${state.tab === 'community' && !shared ? communityPanel : personal}</div>
+
+    ${shared ? `<div class="panel share-note">
+      <b>This is ${esc(t.player)}'s bracket.</b>
+      Finish your own ${esc(t.category.name)} bracket to unlock the community rankings.
+    </div>` : ''}
 
     <div class="result-actions" style="margin-top:18px">
       <button class="primary-btn" data-action="play-again" data-cat="${esc(t.category.id)}">Play ${esc(t.category.name)} again</button>
